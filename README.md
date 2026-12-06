@@ -4,7 +4,8 @@
 Speak your language — your listeners hear it in English (or 22 other languages) in real time.
 
 **[⬇ Download the latest version](https://github.com/Salmadevaro1/AirTranslator/releases/latest)** ·
-**[Installation guide with screenshots](docs/INSTALL.md)**
+**[Installation guide with screenshots](docs/INSTALL.md)** ·
+**[Visual guide (EN/RU)](https://salmadevaro1.github.io/AirTranslator/)**
 
 ![Air Translator main window](docs/img/app_main.png)
 
