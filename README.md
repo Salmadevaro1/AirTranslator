@@ -49,5 +49,5 @@ IM **SebastyanSalmadevaro** in Second Life. When reporting a problem, include th
 
 ## Notes
 
-- The app interface is in Russian; the guide explains every control in English.
+- Interface: **English, Russian and Turkish** — auto-detected from Windows, switch with **LANG** in the top-left corner.
 - The installer is not code-signed, so Windows SmartScreen may warn. This is expected.

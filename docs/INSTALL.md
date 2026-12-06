@@ -4,7 +4,7 @@ Windows 10/11 64-bit · v0.4.x
 Support: IM **SebastyanSalmadevaro** in Second Life
 Download: https://github.com/Salmadevaro1/AirTranslator/releases/latest
 
-The app interface is in Russian. Russian control names are shown in **bold** with an English explanation.
+The app interface is available in **English, Russian and Turkish**. It is auto-detected from Windows; switch it with **LANG** in the top-left corner. Russian control names are shown in **bold** with an English explanation.
 
 <a id="english"></a>
 ## English
