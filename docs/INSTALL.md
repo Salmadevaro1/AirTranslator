@@ -36,6 +36,9 @@ The app interface is available in **English, Russian and Turkish**. It is auto-d
 4. Check: right-click the speaker icon → **Sound settings** → you should see:
    - `CABLE Input (VB-Audio Virtual Cable)` — a playback device
    - `CABLE Output (VB-Audio Virtual Cable)` — a recording device
+
+   **Important:** CABLE Input is only the entry point of the virtual cable. Do **not** set it as the Windows default playback device — system sound must keep playing through your speakers or headphones, otherwise the PC goes silent until you switch it back. Air Translator selects CABLE Input itself in its **ВЫХОД** knob.
+
 5. Sample rate: **Control Panel → Sound → Recording → CABLE Output → Properties → Advanced** → 2 channels, 16 bit, **48000 Hz**. Untick **“Allow applications to take exclusive control of this device”**.
    Do the same for **CABLE Input** (Playback tab) and for your microphone.
 
@@ -168,6 +171,9 @@ Music stays inside the broadcasting app; only the translated voice goes through 
 4. Проверка: ПКМ по значку звука → **«Параметры звука»** → должны появиться:
    - `CABLE Input (VB-Audio Virtual Cable)` — устройство вывода
    - `CABLE Output (VB-Audio Virtual Cable)` — устройство записи
+
+   **Важно:** CABLE Input — только вход виртуального кабеля. **Не** ставьте его устройством воспроизведения по умолчанию: звук системы должен продолжать идти в динамики или наушники, иначе ПК замолчит, пока не вернёте обратно. Сам Air Translator выбирает CABLE Input в ручке **ВЫХОД**.
+
 5. Частота: **«Панель управления» → Звук → вкладка «Запись» → CABLE Output → Свойства → Дополнительно** → 2 канала, 16 бит, **48000 Гц**. Снимите галочку **«Разрешить приложениям использовать устройство в монопольном режиме»**.
    То же самое для **CABLE Input** (вкладка «Воспроизведение») и для вашего микрофона.
 
