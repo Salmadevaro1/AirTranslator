@@ -120,7 +120,7 @@
     <div class="section-head">
       <p class="kicker">Установка</p>
       <h2>От скачивания до первого перевода — около 10 минут.</h2>
-      <p>Нужны само приложение, бесплатный VB-Audio Virtual Cable и пять минут в программе вещания. Ниже — каждый шаг со скриншотами.</p>
+      <p>Нужны само приложение, бесплатный VB-Audio Virtual Cable и пять минут в программе вещания. Ниже — каждый шаг со скриншотами. Нажмите на любой скриншот, чтобы открыть его в полном размере.</p>
     </div>
 
     <div class="step">
@@ -160,9 +160,9 @@
         <h3>3. Поставьте 48 кГц в Windows</h3>
         <p>Откройте <strong>«Панель управления» → Звук</strong>. Для CABLE Input, CABLE Output и микрофона: 2 канала, 16 бит, 48000 Гц. Снимите галочку «Разрешить приложениям использовать устройство в монопольном режиме».</p>
         <ul class="step-list">
-          <li><strong>CABLE Input</strong> — устройство воспроизведения.</li>
-          <li><strong>CABLE Output</strong> — устройство записи.</li>
-          <li>Программа вещания будет брать <strong>CABLE Output</strong> как микрофон.</li>
+          <li><strong>CABLE Input</strong> числится среди устройств воспроизведения — это вход виртуального кабеля. Устройством воспроизведения по умолчанию оставьте динамики или наушники: если поставить туда CABLE Input, звук на ПК пропадёт.</li>
+          <li><strong>CABLE Output</strong> числится среди устройств записи — это второй конец того же кабеля.</li>
+          <li>Программа вещания будет брать <strong>CABLE Output</strong> как микрофон. Сам Air Translator всегда пишет в <strong>CABLE Input</strong>.</li>
         </ul>
       </div>
       <div class="step-media">
@@ -363,6 +363,47 @@
     Не связано с Linden Lab. Second Life — товарный знак Linden Research, Inc. SAM Broadcaster, RadioBOSS и BUTT — товарные знаки их владельцев.
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+  <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+  <img src="" alt="">
+</div>
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  var lastFocus = null;
+
+  function open(img) {
+    lastFocus = img;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lb.classList.add('open');
+    document.body.classList.add('lightbox-open');
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.classList.remove('lightbox-open');
+    lbImg.removeAttribute('src');
+    if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+  }
+
+  document.querySelectorAll('main img').forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+})();
+</script>
 
 </body>
 </html>
