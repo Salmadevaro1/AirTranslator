@@ -120,7 +120,7 @@
     <div class="section-head">
       <p class="kicker">Installation</p>
       <h2>From download to your first translation in about 10 minutes.</h2>
-      <p>You need the app, the free VB-Audio Virtual Cable, and five minutes in your broadcasting app. The screenshots below show every step.</p>
+      <p>You need the app, the free VB-Audio Virtual Cable, and five minutes in your broadcasting app. The screenshots below show every step — click any screenshot to open it full size.</p>
     </div>
 
     <div class="step">
@@ -160,9 +160,9 @@
         <h3>3. Set Windows sound to 48 kHz</h3>
         <p>Open <strong>Control Panel → Sound</strong>. For CABLE Input, CABLE Output and your microphone set 2 channels, 16 bit, 48000 Hz. Untick “Allow applications to take exclusive control of this device”.</p>
         <ul class="step-list">
-          <li><strong>CABLE Input</strong> is a playback device.</li>
-          <li><strong>CABLE Output</strong> is a recording device.</li>
-          <li>Your broadcasting app will use <strong>CABLE Output</strong> as its microphone.</li>
+          <li><strong>CABLE Input</strong> is listed under playback devices — it is the entry point of the virtual cable. Keep your speakers / headphones as the Windows default playback device: if you switch the default to CABLE Input, the PC goes silent.</li>
+          <li><strong>CABLE Output</strong> is listed under recording devices — the other end of the same cable.</li>
+          <li>Your broadcasting app will use <strong>CABLE Output</strong> as its microphone. Air Translator itself always writes to <strong>CABLE Input</strong>.</li>
         </ul>
       </div>
       <div class="step-media">
@@ -363,6 +363,47 @@
     Not affiliated with Linden Lab. Second Life is a trademark of Linden Research, Inc. SAM Broadcaster, RadioBOSS and BUTT are trademarks of their respective owners.
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <img src="" alt="">
+</div>
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  var lastFocus = null;
+
+  function open(img) {
+    lastFocus = img;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lb.classList.add('open');
+    document.body.classList.add('lightbox-open');
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.classList.remove('lightbox-open');
+    lbImg.removeAttribute('src');
+    if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+  }
+
+  document.querySelectorAll('main img').forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+})();
+</script>
 
 </body>
 </html>
